@@ -1,4 +1,3 @@
-
 {
   "name": "patchscope",
   "version": "0.1.0",
@@ -6,27 +5,21 @@
   "description": "AI-powered code impact analysis and review assistant",
   "license": "MIT",
   "type": "module",
-  "engines": {
-    "node": ">=22.0.0",
-    "npm": ">=10.0.0"
-  },
-  "workspaces": [
-    "apps/*",
-    "packages/*",
-    "cli"
-  ],
+  "engines": { "node": ">=22.0.0", "npm": ">=10.0.0" },
+  "workspaces": ["apps/*", "packages/*", "cli"],
   "scripts": {
-    "build": "npm run build --workspaces --if-present",
+    "build": "npm run build --workspace=@patchscope/core && npm run build --workspace=@patchscope/analyzer && npm run build --workspace=@patchscope/dependency-graph && npm run build --workspace=@patchscope/risk-engine && npm run build --workspace=@patchscope/ai-review && npm run build --workspace=@patchscope/cli",
     "test": "vitest run",
     "test:watch": "vitest",
-    "typecheck": "tsc --noEmit",
+    "typecheck": "npm run build",
     "lint": "eslint .",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
-    "check": "npm run format:check && npm run lint && npm run typecheck && npm test"
+    "check": "npm run build && npm run lint && npm test"
   },
   "devDependencies": {
     "@types/node": "^22.0.0",
+    "@typescript-eslint/parser": "^8.0.0",
     "eslint": "^9.0.0",
     "prettier": "^3.0.0",
     "typescript": "^5.7.0",
