@@ -13,7 +13,7 @@
 ## Next
 - [ ] TypeScript path alias and package export resolution
 - [ ] Dynamic import and re-export analysis
-- [ ] Git diff and changed-file detection
+- [x] Git diff-based changed-file detection for AI review
 - [ ] PR review comments and GitHub App integration
 - [x] JSON report dashboard
 - [ ] Hosted dashboard with project history and persistence
