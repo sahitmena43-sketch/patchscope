@@ -8,7 +8,7 @@ PatchScope helps developers understand what a code change may affect before it i
 
 ## Features
 
-- TypeScript and JavaScript source discovery.
+- Multi-language source discovery for TypeScript, JavaScript, Python, CSS, HTML, C#, C++, Java, JSON, XML, YAML, SQL, Go, Rust, PHP, Ruby, Kotlin, Swift, Shell, and Markdown.
 - Static parsing of imports, exports, functions, classes, and syntax diagnostics.
 - Relative-import dependency graph.
 - Direct and transitive change impact analysis.
@@ -17,7 +17,7 @@ PatchScope helps developers understand what a code change may affect before it i
 - Optional Anthropic-powered review using the Messages API.
 - CLI commands that emit readable output or JSON.
 - GitHub Actions workflows for build, tests, and downloadable analysis reports.
-- Browser dashboard for viewing generated JSON reports.
+- Browser dashboard for viewing generated JSON reports and uploading ZIP project archives for server-side analysis.
 
 ## Requirements
 
@@ -75,7 +75,7 @@ Start the dashboard locally:
 npm run dev --workspace=@patchscope/web
 ```
 
-Open http://localhost:3000 and load a JSON report created by the CLI. The dashboard currently works with uploaded report files; it does not connect to a hosted project database.
+Open http://localhost:3000 and either load a JSON report created by the CLI or select **Analyze ZIP project** to upload a source archive. ZIP uploads are limited to 25 MB compressed, 100 MB expanded, and 2,000 archive entries. The dashboard currently works with uploaded report files; it does not connect to a hosted project database.
 
 ## GitHub Actions
 
@@ -104,7 +104,7 @@ docs/
 
 - The initial dependency resolver supports relative imports. TypeScript path aliases, package export maps, and dynamic imports are not yet resolved.
 - The analyzer parses syntax but does not perform full TypeScript semantic type checking.
-- JavaScript and TypeScript are the currently supported source languages.
+- JavaScript and TypeScript receive AST-based syntax and structure analysis. Other listed languages currently use lightweight pattern-based analysis; they do not receive full compiler-grade semantic validation.
 - Risk scoring is a transparent heuristic and must not be treated as a security assessment.
 - AI findings depend on the configured provider and should always be reviewed by a developer.
 - The dashboard currently reads local JSON reports rather than connecting to a live backend.
