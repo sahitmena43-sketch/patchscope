@@ -1,0 +1,33 @@
+name: PatchScope Pull Request Analysis
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pull-requests: read
+
+jobs:
+  analyze:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install dependencies
+        run: npm install
+      - name: Build PatchScope
+        run: npm run build
+      - name: Analyze repository
+        run: node cli/dist/index.js analyze . --json > patchscope-report.json
+      - name: Upload analysis report
+        uses: actions/upload-artifact@v4
+        with:
+          name: patchscope-analysis
+          path: patchscope-report.json
+          if-no-files-found: error
