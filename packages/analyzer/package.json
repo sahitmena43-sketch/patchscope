@@ -1,0 +1,16 @@
+
+{
+  "name": "@patchscope/analyzer",
+  "version": "0.1.0",
+  "description": "Static source code analysis engine",
+  "license": "MIT",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "dependencies": {
+    "@patchscope/core": "0.1.0"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json"
+  }
+}
