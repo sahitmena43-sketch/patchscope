@@ -23,8 +23,19 @@ jobs:
         run: npm install
       - name: Build PatchScope
         run: npm run build
-      - name: Analyze repository
-        run: node cli/dist/index.js analyze . --json > patchscope-report.json
+      - name: Generate analysis report
+        shell: bash
+        run: |
+          if [[ "${{ github.event_name }}" == "pull_request" ]]; then
+            mapfile -t CHANGED_FILES < <(git diff --name-only "${{ github.event.pull_request.base.sha }}...HEAD")
+            if (( ${#CHANGED_FILES[@]} > 0 )); then
+              node cli/dist/index.js report "${CHANGED_FILES[@]}" --json > patchscope-report.json
+            else
+              node cli/dist/index.js analyze . --json > patchscope-report.json
+            fi
+          else
+            node cli/dist/index.js analyze . --json > patchscope-report.json
+          fi
       - name: Upload analysis report
         uses: actions/upload-artifact@v4
         with:
