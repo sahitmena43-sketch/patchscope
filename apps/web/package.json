@@ -10,7 +10,7 @@
     "@patchscope/dependency-graph": "0.1.0",
     "@patchscope/risk-engine": "0.1.0",
     "fflate": "^0.8.2",
-    "next": "^15.2.0",
+    "next": "^16.5.3",
     "react": "^19.0.0",
     "react-dom": "^19.0.0"
   },
