@@ -37,7 +37,7 @@ function buildPrompt(input: ReviewInput): string {
     "Return ONLY valid JSON: an array of objects with title, severity (info|warning|error), filePath, explanation, recommendation.",
     "Report only actionable findings supported by the supplied data. Do not invent bugs.",
     `Risk report: ${JSON.stringify(input.risk)}`,
-    `Dependency graph: ${JSON.stringify({ statistics: input.graph.statistics, cycles: input.graph.edges })}`,
+    `Dependency graph: ${JSON.stringify({ statistics: input.graph.statistics, edges: input.graph.edges })}`,
     `Source analysis: ${JSON.stringify(files)}`,
     `Git diff:\n${input.diff ?? "(not supplied)"}`
   ].join("\n\n");
