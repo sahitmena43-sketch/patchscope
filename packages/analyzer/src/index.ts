@@ -13,6 +13,7 @@ import type {
 export * from "./types.js";
 export * from "./file-discovery.js";
 export * from "./source-analyzer.js";
+export * from "./multi-language-export.js";
 
 export interface AnalyzeProjectOptions {
   exclude?: string[];

@@ -1,0 +1,1 @@
+export { analyzeAdditionalLanguage, languageForPath } from "./multi-language-analyzer.js";
