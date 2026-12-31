@@ -1,0 +1,12 @@
+{
+  "name": "@patchscope/risk-engine",
+  "version": "0.1.0",
+  "description": "Change risk scoring for PatchScope",
+  "license": "MIT",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": { ".": { "types": "./dist/index.d.ts", "import": "./dist/index.js" } },
+  "dependencies": { "@patchscope/analyzer": "0.1.0", "@patchscope/dependency-graph": "0.1.0" },
+  "scripts": { "build": "tsc -p tsconfig.json" }
+}
