@@ -32,7 +32,7 @@ async function main(): Promise<void> {
   const baseIndex = args.indexOf("--base");
   const baseRef = baseIndex >= 0 ? args[baseIndex + 1] : undefined;
   const positional = args.filter((arg, index) =>
-    arg !== "--json" && arg !== "--base" && index !== baseIndex + 1 && !arg.startsWith("--")
+    arg !== "--json" && arg !== "--base" && (baseIndex < 0 || index !== baseIndex + 1) && !arg.startsWith("--")
   );
   const root = path.resolve(command === "analyze" ? positional[0] ?? "." : command === "impact" ? positional[1] ?? "." : ".");
   const analysis = await analyzeProject(root);
