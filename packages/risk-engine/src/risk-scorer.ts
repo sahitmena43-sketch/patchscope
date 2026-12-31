@@ -1,6 +1,7 @@
 import type { ProjectAnalysis } from "@patchscope/analyzer";
 import { analyzeChangeImpact } from "@patchscope/dependency-graph";
-import type { DependencyGraph, RiskLevel, RiskFactor, FileRisk, RiskReport } from "./types.js";
+import type { DependencyGraph } from "@patchscope/dependency-graph";
+import type { RiskLevel, RiskFactor, FileRisk, RiskReport } from "./types.js";
 
 function levelFor(score: number): RiskLevel {
   if (score >= 80) return "critical";
