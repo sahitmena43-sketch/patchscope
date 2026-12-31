@@ -12,6 +12,7 @@ Usage:
   patchscope analyze [directory] [--json]
   patchscope impact <file> [directory] [--json]
   patchscope risk <file...> [--json]
+  patchscope report <changed-file...> [--json]
   patchscope review [--base <git-ref>] [--json]
 
 AI review requires ANTHROPIC_API_KEY.
@@ -62,6 +63,19 @@ async function main(): Promise<void> {
     if (!positional.length) throw new Error("Please provide at least one changed file.");
     const result = scoreChangedFiles(analysis, graph, positional);
     console.log(json ? JSON.stringify(result, null, 2) : `${result.summary}\n${result.files.map((file) => `${file.level.toUpperCase()} ${file.score}/100  ${file.filePath}`).join("\n")}`);
+    return;
+  }
+
+  if (command === "report") {
+    if (!positional.length) throw new Error("Please provide at least one changed file.");
+    const risk = scoreChangedFiles(analysis, graph, positional);
+    const result = {
+      analysis,
+      graph,
+      cycles: detectDependencyCycles(graph),
+      ...risk
+    };
+    console.log(JSON.stringify(result, null, 2));
     return;
   }
 
