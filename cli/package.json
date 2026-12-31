@@ -4,11 +4,16 @@
   "description": "PatchScope command line interface",
   "license": "MIT",
   "type": "module",
-  "bin": { "patchscope": "./dist/index.js" },
+  "bin": {
+    "patchscope": "./dist/index.js"
+  },
   "dependencies": {
     "@patchscope/analyzer": "0.1.0",
     "@patchscope/dependency-graph": "0.1.0",
-    "@patchscope/risk-engine": "0.1.0"
+    "@patchscope/risk-engine": "0.1.0",
+    "@patchscope/ai-review": "0.1.0"
   },
-  "scripts": { "build": "tsc -p tsconfig.json" }
+  "scripts": {
+    "build": "tsc -p tsconfig.json"
+  }
 }
