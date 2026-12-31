@@ -15,6 +15,7 @@
 - [ ] Dynamic import and re-export analysis
 - [ ] Git diff and changed-file detection
 - [ ] PR review comments and GitHub App integration
-- [ ] Dashboard and historical project reports
+- [x] JSON report dashboard
+- [ ] Hosted dashboard with project history and persistence
 - [ ] More language parsers
 - [ ] Benchmarks and larger fixture repositories
