@@ -23,4 +23,17 @@ describe("dependency graph", () => {
   it("returns no cycles for an acyclic graph", () => {
     expect(detectDependencyCycles(buildDependencyGraph(fixture))).toEqual([]);
   });
+  it("detects a circular dependency", () => {
+    const cyclic: ProjectAnalysis = {
+      ...fixture,
+      files: fixture.files.map((file) =>
+        file.filePath === "/project/c.ts"
+          ? { ...file, imports: [{ moduleSpecifier: "./a", namedImports: [], isTypeOnly: false }] }
+          : file
+      )
+    };
+    expect(detectDependencyCycles(buildDependencyGraph(cyclic))).toEqual([
+      { files: ["a.ts", "b.ts", "c.ts"] }
+    ]);
+  });
 });
