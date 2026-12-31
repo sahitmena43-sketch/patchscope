@@ -5,10 +5,17 @@
   "description": "AI-powered code impact analysis and review assistant",
   "license": "MIT",
   "type": "module",
-  "engines": { "node": ">=22.0.0", "npm": ">=10.0.0" },
-  "workspaces": ["apps/*", "packages/*", "cli"],
+  "engines": {
+    "node": ">=22.0.0",
+    "npm": ">=10.0.0"
+  },
+  "workspaces": [
+    "apps/*",
+    "packages/*",
+    "cli"
+  ],
   "scripts": {
-    "build": "npm run build --workspace=@patchscope/core && npm run build --workspace=@patchscope/analyzer && npm run build --workspace=@patchscope/dependency-graph && npm run build --workspace=@patchscope/risk-engine && npm run build --workspace=@patchscope/ai-review && npm run build --workspace=@patchscope/cli",
+    "build": "npm run build --workspace=@patchscope/core && npm run build --workspace=@patchscope/analyzer && npm run build --workspace=@patchscope/dependency-graph && npm run build --workspace=@patchscope/risk-engine && npm run build --workspace=@patchscope/ai-review && npm run build --workspace=@patchscope/cli && npm run build --workspace=@patchscope/web",
     "test": "vitest run",
     "test:watch": "vitest",
     "typecheck": "npm run build",
