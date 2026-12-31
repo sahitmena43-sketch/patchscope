@@ -5,6 +5,14 @@
   "description": "PatchScope analysis report dashboard",
   "license": "MIT",
   "scripts": { "build": "next build", "dev": "next dev", "start": "next start" },
-  "dependencies": { "next": "^15.2.0", "react": "^19.0.0", "react-dom": "^19.0.0" },
+  "dependencies": {
+    "@patchscope/analyzer": "0.1.0",
+    "@patchscope/dependency-graph": "0.1.0",
+    "@patchscope/risk-engine": "0.1.0",
+    "fflate": "^0.8.2",
+    "next": "^15.2.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  },
   "devDependencies": { "@types/react": "^19.0.0", "@types/react-dom": "^19.0.0" }
 }
