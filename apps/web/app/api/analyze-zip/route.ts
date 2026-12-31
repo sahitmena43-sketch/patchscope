@@ -1,8 +1,7 @@
 import { NextResponse } from "next/server";
 import { unzipSync } from "fflate";
 import path from "node:path";
-import { analyzeSourceText } from "@patchscope/analyzer";
-import { analyzeAdditionalLanguage, languageForPath } from "@patchscope/analyzer/multi-language";
+import { analyzeSourceText, analyzeAdditionalLanguage } from "@patchscope/analyzer";
 import { buildDependencyGraph, detectDependencyCycles } from "@patchscope/dependency-graph";
 import { scoreChangedFiles } from "@patchscope/risk-engine";
 
