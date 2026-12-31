@@ -65,7 +65,7 @@ set ANTHROPIC_API_KEY=your_key
 node cli/dist/index.js review --base origin/main --json
 ```
 
-AI review is optional. The static analyzer, dependency graph, impact analysis, risk scoring, and dashboard do not require an AI API key.
+AI review is optional. The static analyzer, dependency graph, impact analysis, risk scoring, and dashboard do not require an AI API key. When AI review is enabled, the selected Git diff and analysis metadata are sent to Anthropic's API. Do not use it on confidential repositories unless your organization's policies permit that data transfer.
 
 ## Dashboard
 
