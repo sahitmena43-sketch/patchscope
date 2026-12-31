@@ -279,7 +279,11 @@ function getClasses(
 function getDiagnostics(
   sourceFile: ts.SourceFile
 ): SourceDiagnostic[] {
-  return sourceFile.parseDiagnostics.map((diagnostic) => {
+  const parseDiagnostics = (sourceFile as ts.SourceFile & {
+    parseDiagnostics: readonly ts.Diagnostic[];
+  }).parseDiagnostics;
+
+  return parseDiagnostics.map((diagnostic) => {
     const message = ts.flattenDiagnosticMessageText(
       diagnostic.messageText,
       "\n"
